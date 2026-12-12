@@ -26,6 +26,9 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
 
 export default function Nav() {
   const bar = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -50,6 +53,31 @@ export default function Nav() {
     };
   }, [open]);
 
+  // Sliding Pill Logic
+  const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = e.currentTarget;
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    
+    if (!nav || !pill) return;
+
+    const targetRect = target.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+
+    gsap.to(pill, {
+      x: targetRect.left - navRect.left,
+      width: targetRect.width,
+      opacity: 1,
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (!pillRef.current) return;
+    gsap.to(pillRef.current, { opacity: 0, duration: 0.2 });
+  };
+
   return (
     <>
       <header ref={bar} className="fixed inset-x-0 top-0 z-50">
@@ -66,17 +94,45 @@ export default function Nav() {
             <span className={`text-[15px] font-semibold tracking-tight ${open ? "text-paper" : ""}`}>Tech Domination</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-ink/10 bg-paper/80 px-2 py-1.5 backdrop-blur-md md:flex" aria-label="Main">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group relative overflow-hidden rounded-full px-4 py-2 text-sm font-medium"
-              >
-                <span className="absolute inset-0 -translate-y-full rounded-full bg-ink transition-transform duration-300 group-hover:translate-y-0" />
-                <span className="relative transition-colors duration-300 group-hover:text-paper">{l.label}</span>
-              </Link>
-            ))}
+          {/* Updated Navbar */}
+          <nav
+            ref={navRef}
+            onMouseLeave={handleMouseLeave}
+            className="relative hidden items-center gap-1 rounded-full border border-ink/10 bg-paper/80 px-2 py-1.5 backdrop-blur-md md:flex"
+            aria-label="Main"
+          >
+            {/* Sliding Background Pill */}
+            <div
+              ref={pillRef}
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-[calc(100%-12px)] rounded-full bg-ink opacity-0 pointer-events-none"
+              style={{ width: 0 }}
+            />
+
+            {links.map((l) => {
+              // Active state check
+              const isActive = pathname === l.href || (l.href === "/#services" && pathname === "/");
+              
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onMouseEnter={handleMouseEnter}
+                  className={`group relative z-10 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                    isActive ? "text-blue" : "text-ink"
+                  }`}
+                >
+                  {/* Text Roll Animation */}
+                  <span className="relative block h-[1.2em] overflow-hidden">
+                    <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+                      {l.label}
+                    </span>
+                    <span className="absolute left-0 top-full block transition-transform duration-300 ease-out group-hover:-translate-y-full text-paper">
+                      {l.label}
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden md:block">
@@ -104,6 +160,7 @@ export default function Nav() {
         </div>
       </header>
 
+      {/* Mobile Menu */}
       <div
         className={`fixed inset-0 z-40 bg-ink px-6 pt-28 text-paper transition-[clip-path] duration-700 ease-[cubic-bezier(.77,0,.18,1)] md:hidden ${
           open ? "[clip-path:circle(150%_at_90%_5%)]" : "[clip-path:circle(0%_at_90%_5%)]"
