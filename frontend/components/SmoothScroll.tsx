@@ -14,14 +14,8 @@ declare global {
 export default function SmoothScroll() {
   const pathname = usePathname();
 
-  // Smooth scrolling + scroll progress bar
+  // Smooth scrolling
   useEffect(() => {
-    const bar = gsap.to("#progress", {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: { start: 0, end: "max", scrub: 0.2 },
-    });
-
     let lenis: Lenis | undefined;
     let tick: ((t: number) => void) | undefined;
     if (!reducedMotion()) {
@@ -50,8 +44,6 @@ export default function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", onClick);
-      bar.scrollTrigger?.kill();
-      bar.kill();
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
       window.__lenis = undefined;
@@ -66,11 +58,5 @@ export default function SmoothScroll() {
     return () => window.clearTimeout(id);
   }, [pathname]);
 
-  return (
-    <div
-      id="progress"
-      aria-hidden
-      className="fixed left-0 top-0 z-[90] h-[3px] w-full origin-left scale-x-0 bg-blue"
-    />
-  );
+  return null;
 }

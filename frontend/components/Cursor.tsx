@@ -57,11 +57,7 @@ export default function Cursor() {
   }, []);
 
   const size =
-    mode.kind === "label" ? "h-24 w-24" : mode.kind === "link" ? "h-16 w-16" : "h-9 w-9";
-  const look =
-    mode.kind === "label"
-      ? "bg-blue text-white"
-      : "mix-blend-difference border border-white" + (mode.kind === "link" ? " bg-white/30" : "");
+    mode.kind === "label" ? "h-12 w-16" : mode.kind === "link" ? "h-10 w-10" : "h-8 w-8";
 
   return (
     <>
@@ -71,9 +67,32 @@ export default function Cursor() {
         className="pointer-events-none fixed left-0 top-0 z-[100] opacity-0"
       >
         <div
-          className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full text-[11px] font-semibold uppercase tracking-wider transition-[width,height,background-color] duration-300 ease-out ${size} ${look}`}
+          className={`-translate-x-1/2 -translate-y-1/2 relative flex items-center justify-center transition-[width,height] duration-300 ease-out ${size}`}
         >
-          {mode.label}
+          {mode.kind === "label" ? (
+            <span className="flex h-full w-full items-center justify-center rounded-lg bg-blue/95 text-[10px] font-semibold uppercase tracking-wider text-white shadow-[0_0_18px_rgba(35,71,245,0.45)]">
+              {mode.label}
+            </span>
+          ) : (
+            <>
+              <span className="absolute inset-1 rounded-full bg-blue/30 blur-md" />
+              <svg
+                viewBox="0 0 40 40"
+                aria-hidden
+                className="absolute inset-0 h-full w-full overflow-visible mix-blend-difference drop-shadow-[0_0_5px_rgba(35,71,245,0.65)]"
+              >
+                <path
+                  d="M13 3H5a2 2 0 0 0-2 2v8 M27 3h8a2 2 0 0 1 2 2v8 M37 27v8a2 2 0 0 1-2 2h-8 M13 37H5a2 2 0 0 1-2-2v-8"
+                  fill="none"
+                  stroke="white"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                />
+              </svg>
+              <span className="relative h-1.5 w-1.5 rotate-45 bg-blue shadow-[0_0_10px_rgba(35,71,245,0.9)]" />
+            </>
+          )}
         </div>
       </div>
       <div
@@ -81,7 +100,7 @@ export default function Cursor() {
         aria-hidden
         className={`pointer-events-none fixed left-0 top-0 z-[100] opacity-0 transition-opacity ${mode.kind === "label" ? "!opacity-0" : ""}`}
       >
-        <div className="-translate-x-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-white mix-blend-difference" />
+        <div className="-translate-x-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-white mix-blend-difference" />
       </div>
     </>
   );

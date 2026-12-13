@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { gsap, ScrollTrigger } from "./gsap";
+import { gsap } from "./gsap";
 import { Magnetic } from "./Btn";
 import { waLink } from "@/lib/site";
 
@@ -25,24 +25,21 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
 }
 
 export default function Nav() {
-  const bar = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Hide on scroll down, show on scroll up
   useEffect(() => {
-    const st = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        const down = self.direction === 1 && self.scroll() > 140;
-        gsap.to(bar.current, { yPercent: down ? -110 : 0, duration: 0.4, ease: "power3.out", overwrite: true });
-      },
-    });
-    return () => st.kill();
+    const updateScrolled = () => setScrolled(window.scrollY > 24);
+    const frame = window.requestAnimationFrame(updateScrolled);
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScrolled);
+    };
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -80,7 +77,15 @@ export default function Nav() {
 
   return (
     <>
-      <header ref={bar} className="fixed inset-x-0 top-0 z-50">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          open
+            ? "border-b border-transparent bg-ink/95 shadow-sm backdrop-blur-xl"
+            : scrolled
+              ? "border-b border-ink/10 bg-paper/90 shadow-sm backdrop-blur-xl"
+              : "border-b border-transparent bg-transparent"
+        }`}
+      >
         <div className="container-x flex items-center justify-between py-4">
           <Link
             href="/"
