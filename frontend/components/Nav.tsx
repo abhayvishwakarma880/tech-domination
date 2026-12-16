@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { gsap } from "./gsap";
 import { Magnetic } from "./Btn";
 import { waLink } from "@/lib/site";
 
@@ -25,11 +24,9 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
 }
 
 export default function Nav() {
-  const navRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLDivElement>(null);
-  
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("services");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -42,6 +39,31 @@ export default function Nav() {
     };
   }, []);
 
+  useEffect(() => {
+    const updateActiveSection = () => {
+      if (pathname !== "/") {
+        setActiveSection(pathname === "/contact" ? "contact" : "");
+        return;
+      }
+
+      const marker = window.scrollY + 180;
+      let active = "services";
+      for (const id of ["services", "work", "process", "faq"]) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) active = id;
+      }
+      setActiveSection(active);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("hashchange", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("hashchange", updateActiveSection);
+    };
+  }, [pathname]);
+
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -49,31 +71,6 @@ export default function Nav() {
       document.documentElement.style.overflow = "";
     };
   }, [open]);
-
-  // Sliding Pill Logic
-  const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = e.currentTarget;
-    const nav = navRef.current;
-    const pill = pillRef.current;
-    
-    if (!nav || !pill) return;
-
-    const targetRect = target.getBoundingClientRect();
-    const navRect = nav.getBoundingClientRect();
-
-    gsap.to(pill, {
-      x: targetRect.left - navRect.left,
-      width: targetRect.width,
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  };
-
-  const handleMouseLeave = () => {
-    if (!pillRef.current) return;
-    gsap.to(pillRef.current, { opacity: 0, duration: 0.2 });
-  };
 
   return (
     <>
@@ -90,51 +87,34 @@ export default function Nav() {
           <Link
             href="/"
             data-cursor="Home"
-            className="relative z-[60] flex items-center gap-2.5 text-ink"
+            className="relative z-[60] flex items-center gap-3 text-ink"
             aria-label="Tech Domination home"
           >
             <span className={open ? "text-paper" : ""}>
-              <LogoMark />
+              <LogoMark className="h-9 w-9" />
             </span>
-            <span className={`text-[15px] font-semibold tracking-tight ${open ? "text-paper" : ""}`}>Tech Domination</span>
+            <span className={`text-lg font-semibold tracking-tight ${open ? "text-paper" : ""}`}>Tech Domination</span>
           </Link>
 
-          {/* Updated Navbar */}
           <nav
-            ref={navRef}
-            onMouseLeave={handleMouseLeave}
             className="relative hidden items-center gap-1 rounded-full border border-ink/10 bg-paper/80 px-2 py-1.5 backdrop-blur-md md:flex"
             aria-label="Main"
           >
-            {/* Sliding Background Pill */}
-            <div
-              ref={pillRef}
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-[calc(100%-12px)] rounded-full bg-ink opacity-0 pointer-events-none"
-              style={{ width: 0 }}
-            />
-
             {links.map((l) => {
-              // Active state check
-              const isActive = pathname === l.href || (l.href === "/#services" && pathname === "/");
-              
+              const section = l.href === "/contact" ? "contact" : l.href.split("#")[1];
+              const isActive = activeSection === section;
+
               return (
                 <Link
                   key={l.href}
                   href={l.href}
-                  onMouseEnter={handleMouseEnter}
-                  className={`group relative z-10 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                    isActive ? "text-blue" : "text-ink"
+                  onClick={() => setActiveSection(section)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                    isActive ? "bg-blue text-white" : "text-ink hover:bg-ink/5 hover:text-blue"
                   }`}
                 >
-                  {/* Text Roll Animation */}
-                  <span className="relative block h-[1.2em] overflow-hidden">
-                    <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                      {l.label}
-                    </span>
-                    <span className="absolute left-0 top-full block transition-transform duration-300 ease-out group-hover:-translate-y-full text-paper">
-                      {l.label}
-                    </span>
-                  </span>
+                  {l.label}
                 </Link>
               );
             })}
@@ -175,7 +155,16 @@ export default function Nav() {
         <ul className="space-y-2">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={() => setOpen(false)} className="block py-2 text-5xl font-bold tracking-tight">
+              <Link
+                href={l.href}
+                onClick={() => {
+                  setOpen(false);
+                  setActiveSection(l.href === "/contact" ? "contact" : l.href.split("#")[1]);
+                }}
+                className={`block py-2 text-5xl font-bold tracking-tight transition-colors ${
+                  activeSection === (l.href === "/contact" ? "contact" : l.href.split("#")[1]) ? "text-blue" : "text-paper"
+                }`}
+              >
                 {l.label}
               </Link>
             </li>
