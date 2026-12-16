@@ -60,11 +60,13 @@ export default function Services() {
           return (
             <div key={s.slug} data-card className="md:sticky md:top-24">
               <article
-                className={`grid gap-8 overflow-hidden rounded-[2rem] p-7 md:min-h-[26rem] md:grid-cols-[1fr_1fr] md:p-12 ${k.card}`}
+                className={`group grid gap-8 overflow-hidden rounded-[2rem] border border-black/5 p-7 shadow-[0_24px_70px_rgba(21,23,28,.08)] transition-transform duration-500 md:min-h-[26rem] md:grid-cols-[1fr_1fr] md:p-12 ${k.card}`}
               >
                 <div className="flex flex-col justify-between gap-8">
                   <div>
-                    <span className={`text-sm font-semibold ${k.mute}`}>{s.num}</span>
+                    <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-xs font-semibold ${k.chip}`}>
+                      {s.num}
+                    </span>
                     <h3 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{s.title}</h3>
                     <p className={`mt-5 max-w-md leading-relaxed ${k.mute}`}>{s.summary}</p>
                     <ul className="mt-6 flex flex-wrap gap-2">
@@ -91,7 +93,8 @@ export default function Services() {
                     </span>
                   </Link>
                 </div>
-                <div className={`flex items-center justify-center rounded-3xl p-6 ${k.panel}`}>
+                <div className={`relative flex items-center justify-center overflow-hidden rounded-3xl p-6 ${k.panel}`}>
+                  <div className="pointer-events-none absolute right-5 top-5 h-2 w-2 rounded-full bg-blue/70 ring-8 ring-blue/5" />
                   <div className="w-full max-w-md transition-transform duration-700 hover:scale-105">
                     <ServiceArt kind={s.art} />
                   </div>

@@ -39,10 +39,16 @@ function Tilt({ children, className = "" }: { children: ReactNode; className?: s
 
 function Card({ p }: { p: Project }) {
   const media = (
-    <div className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem]">
+    <div className={`relative ${p.image ? "aspect-[2/1] bg-[#f8e9ef]" : "aspect-[3/2] bg-white"} overflow-hidden rounded-[1.5rem] border border-ink/10`}>
       <div className="h-full w-full transition-transform duration-[900ms] ease-out group-hover:scale-110">
         {p.image ? (
-          <Image src={p.image} alt={`${p.name} website`} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          <Image
+            src={p.image}
+            alt={`${p.name} website screenshot`}
+            fill
+            sizes="(min-width:768px) 50vw, 100vw"
+            className="object-contain"
+          />
         ) : (
           <Thumb variant={p.variant} tone={p.tone} />
         )}
@@ -50,7 +56,7 @@ function Card({ p }: { p: Project }) {
     </div>
   );
   const body = (
-    <div className="mt-5 flex items-start justify-between gap-4">
+    <div className="mt-6 flex items-start justify-between gap-4">
       <div>
         <h3 className="text-xl font-bold tracking-tight md:text-2xl">{p.name}</h3>
         <p className="mt-1 text-sm font-medium text-blue">{p.type}</p>

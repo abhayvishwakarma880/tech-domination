@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="25" y1="20" x2="530" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0F2FF"/>
+      <stop offset="1" stop-color="#F5F3EE"/>
+    </linearGradient>
+    <filter id="shadow" x="44" y="48" width="472" height="234" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="10"/>
+      <feComposite in2="SourceAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 .08 0 0 0 0 .09 0 0 0 0 .13 0 0 0 .16 0"/>
+      <feBlend in2="SourceGraphic" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="536" height="296" rx="30" fill="url(#bg)"/>
+  <circle cx="494" cy="58" r="27" fill="#2347F5" fill-opacity=".08"/>
+  <circle cx="494" cy="58" r="8" fill="#2347F5"/>
+  <g filter="url(#shadow)">
+    <rect x="64" y="72" width="432" height="188" rx="22" fill="#fff"/>
+  </g>
+  <text x="92" y="111" fill="#6B6F7A" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">A CLEAR PATH FROM IDEA TO LAUNCH</text>
+  <path d="M131 168h290" stroke="#DAD7CF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M131 168h190" stroke="#2347F5" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <circle cx="132" cy="168" r="24" fill="#2347F5"/>
+    <path d="M123 168h18m-9-9v18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="228" cy="168" r="20" fill="#fff" stroke="#2347F5" stroke-width="2"/>
+    <path d="m220 169 6 6 11-13" stroke="#2347F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="324" cy="168" r="20" fill="#fff" stroke="#2347F5" stroke-width="2"/>
+    <path d="m316 169 6 6 11-13" stroke="#2347F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="420" cy="168" r="20" fill="#F5F3EE" stroke="#DAD7CF" stroke-width="2"/>
+    <path d="m412 168 5 5 11-11" stroke="#A8A9AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#15171C" font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="132" y="216">Discover</text>
+    <text x="228" y="216">Design</text>
+    <text x="324" y="216">Build</text>
+    <text x="420" y="216">Launch</text>
+  </g>
+  <g fill="#6B6F7A" font-family="Arial,sans-serif" font-size="9" text-anchor="middle">
+    <text x="132" y="232">Your goals</text>
+    <text x="228" y="232">Your approval</text>
+    <text x="324" y="232">Your feedback</text>
+    <text x="420" y="232">Ongoing care</text>
+  </g>
+  <rect x="83" y="278" width="88" height="5" rx="2.5" fill="#2347F5" fill-opacity=".25"/>
+  <rect x="179" y="278" width="44" height="5" rx="2.5" fill="#2347F5" fill-opacity=".15"/>
+  <rect x="231" y="278" width="64" height="5" rx="2.5" fill="#2347F5" fill-opacity=".15"/>
+</svg>

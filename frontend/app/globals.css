@@ -81,7 +81,8 @@ html.js [data-reveal] {
   }
 }
 .marquee-track {
-  animation: marquee 38s linear infinite;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
 }
 .marquee-reverse {
   animation-direction: reverse;

@@ -3,7 +3,7 @@ import { services, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="border-t border-paper/10 bg-ink text-paper">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-24">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

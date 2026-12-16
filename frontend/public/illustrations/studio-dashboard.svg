@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="25" y1="24" x2="517" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EDFF"/>
+      <stop offset="1" stop-color="#F5F3EE"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="207" y1="261" x2="477" y2="171" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2347F5" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2347F5" stop-opacity=".02"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="34" width="470" height="320" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="16"/>
+      <feGaussianBlur stdDeviation="14"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 .08 0 0 0 0 .09 0 0 0 0 .13 0 0 0 .18 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect x="14" y="12" width="532" height="336" rx="34" fill="url(#wash)"/>
+  <circle cx="472" cy="72" r="44" fill="#2347F5" fill-opacity=".08"/>
+  <circle cx="472" cy="72" r="24" fill="#2347F5" fill-opacity=".08"/>
+  <g filter="url(#shadow)">
+    <rect x="76" y="54" width="408" height="252" rx="22" fill="#fff"/>
+  </g>
+  <path d="M98 54h364a22 22 0 0 1 22 22v24H76V76a22 22 0 0 1 22-22Z" fill="#F2F1ED"/>
+  <circle cx="98" cy="78" r="4" fill="#C5C6CC"/>
+  <circle cx="112" cy="78" r="4" fill="#C5C6CC"/>
+  <circle cx="126" cy="78" r="4" fill="#C5C6CC"/>
+  <rect x="152" y="72" width="104" height="12" rx="6" fill="#E0E1E5"/>
+  <rect x="100" y="128" width="100" height="12" rx="6" fill="#15171C"/>
+  <rect x="100" y="150" width="64" height="8" rx="4" fill="#6B6F7A" fill-opacity=".45"/>
+  <rect x="100" y="184" width="92" height="74" rx="14" fill="#F5F3EE"/>
+  <rect x="210" y="184" width="92" height="74" rx="14" fill="#F5F3EE"/>
+  <rect x="320" y="184" width="140" height="74" rx="14" fill="#F5F3EE"/>
+  <rect x="116" y="200" width="28" height="6" rx="3" fill="#6B6F7A" fill-opacity=".4"/>
+  <rect x="116" y="220" width="56" height="21" rx="6" fill="#2347F5"/>
+  <rect x="226" y="200" width="36" height="6" rx="3" fill="#6B6F7A" fill-opacity=".4"/>
+  <path d="M226 238c12-1 16-18 28-17s12 11 22 7 11-16 20-17" stroke="#2347F5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M226 238c12-1 16-18 28-17s12 11 22 7 11-16 20-17v29h-70v-2Z" fill="url(#chart)"/>
+  <rect x="338" y="200" width="32" height="42" rx="6" fill="#2347F5" fill-opacity=".22"/>
+  <rect x="378" y="214" width="32" height="28" rx="6" fill="#2347F5" fill-opacity=".42"/>
+  <rect x="418" y="192" width="26" height="50" rx="6" fill="#2347F5"/>
+  <rect x="100" y="274" width="118" height="8" rx="4" fill="#15171C" fill-opacity=".1"/>
+  <rect x="230" y="274" width="88" height="8" rx="4" fill="#15171C" fill-opacity=".1"/>
+  <rect x="330" y="274" width="130" height="8" rx="4" fill="#15171C" fill-opacity=".1"/>
+  <circle cx="478" cy="291" r="24" fill="#2347F5"/>
+  <path d="m468 291 7 7 13-15" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

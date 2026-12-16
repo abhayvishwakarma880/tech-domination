@@ -176,7 +176,7 @@ export type Project = {
   tags: string[];
   variant: "clinic" | "events" | "shop" | "industrial" | "crm" | "bot";
   tone: "paper" | "ink" | "blue";
-  // Drop a real screenshot into /public/work and set e.g. image: "/work/shilpi.jpg"
+  // Drop a project image into /public/work and set e.g. image: "/work/shilpi.jpg"
   image?: string;
   url?: string;
 };
@@ -189,6 +189,7 @@ export const projects: Project[] = [
     tags: ["React", "Tailwind CSS"],
     variant: "clinic",
     tone: "paper",
+    image: "/work/dr-shilpi-homepage.png",
   },
   {
     name: "Bamboo Groves",

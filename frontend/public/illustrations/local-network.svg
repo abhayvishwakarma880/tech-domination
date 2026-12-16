@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="18" y1="12" x2="537" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#222630"/>
+      <stop offset="1" stop-color="#15171C"/>
+    </linearGradient>
+    <linearGradient id="route" x1="122" y1="215" x2="431" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2347F5"/>
+      <stop offset="1" stop-color="#8FA2FF"/>
+    </linearGradient>
+    <filter id="glow" x="66" y="42" width="428" height="238" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="536" height="296" rx="30" fill="url(#panel)"/>
+  <circle cx="280" cy="160" r="120" fill="#2347F5" fill-opacity=".1" filter="url(#glow)"/>
+  <path d="M122 203c55-61 84-87 145-67s82 27 158-42" stroke="#8FA2FF" stroke-opacity=".16" stroke-width="2" stroke-dasharray="5 8"/>
+  <path d="M124 204c75 14 112 31 157-5s81-72 144-95" stroke="url(#route)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <circle cx="124" cy="204" r="25" fill="#2347F5" fill-opacity=".16"/>
+  <circle cx="124" cy="204" r="12" fill="#2347F5"/>
+  <path d="M124 198c-4 0-7 3-7 7 0 5 7 12 7 12s7-7 7-12c0-4-3-7-7-7Zm0 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" fill="#fff"/>
+  <circle cx="281" cy="199" r="20" fill="#fff" fill-opacity=".08"/>
+  <circle cx="281" cy="199" r="8" fill="#8FA2FF"/>
+  <circle cx="426" cy="103" r="28" fill="#2347F5" fill-opacity=".18"/>
+  <circle cx="426" cy="103" r="14" fill="#2347F5"/>
+  <path d="M420 103h12m-6-6v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="78" y="66" width="124" height="38" rx="19" fill="#fff" fill-opacity=".08"/>
+  <circle cx="97" cy="85" r="4" fill="#50D6A0"/>
+  <text x="111" y="89" fill="#F5F3EE" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LUCKNOW</text>
+  <rect x="366" y="222" width="114" height="38" rx="19" fill="#fff" fill-opacity=".08"/>
+  <text x="423" y="246" fill="#F5F3EE" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">ACROSS INDIA</text>
+  <text x="78" y="270" fill="#F5F3EE" fill-opacity=".5" font-family="Arial,sans-serif" font-size="10">Local insight. Clear communication. Wherever you are.</text>
+</svg>

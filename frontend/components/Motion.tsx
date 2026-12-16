@@ -178,8 +178,8 @@ export function Marquee({
     <ul className="flex shrink-0 items-center" aria-hidden>
       {items.map((t, i) => (
         <li key={i} className="flex items-center whitespace-nowrap">
-          <span className="px-6 md:px-10">{t}</span>
-          <span className="h-2 w-2 shrink-0 rounded-full bg-blue" />
+          <span className="px-5 md:px-9">{t}</span>
+          <span className="h-2 w-2 shrink-0 rounded-full bg-blue ring-4 ring-blue/15" />
         </li>
       ))}
     </ul>
